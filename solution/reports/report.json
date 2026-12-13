@@ -1,0 +1,1219 @@
+{
+  "schema_version": 1,
+  "task": "visit_minutes",
+  "eval_set": "E:\\ClawHunt_Workspace\\Projects\\2612\\deliverable\\solution\\fixtures\\eval_set\\visit_minutes.jsonl",
+  "generated_at": "2026-12-13T02:34:53Z",
+  "environment": {
+    "python": "3.13.15 (CPython)",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "layout": {
+    "total_docs": 30,
+    "by_category": {
+      "带看与复访": 10,
+      "需求沟通": 10,
+      "首次拜访": 10
+    },
+    "handwritten": 5,
+    "over_chunk_threshold": 13,
+    "chunk_threshold_chars": 4000,
+    "min_transcript_chars": 1600,
+    "max_transcript_chars": 7792,
+    "schema_expectations": 10,
+    "expected_invalid": 7,
+    "duplicate_segment_texts": 0,
+    "problems": [],
+    "files": [],
+    "ok": true
+  },
+  "paths": {
+    "unchunked": {
+      "path": "unchunked",
+      "schema_pass_rate": 1.0,
+      "schema_valid": 40,
+      "schema_total": 40,
+      "needs": {
+        "per_type": {
+          "场地": {
+            "gold": 25,
+            "pred": 25,
+            "matched": 25,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "价格": {
+            "gold": 22,
+            "pred": 22,
+            "matched": 22,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "服务": {
+            "gold": 15,
+            "pred": 15,
+            "matched": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "资源对接": {
+            "gold": 17,
+            "pred": 23,
+            "matched": 17,
+            "precision": 0.7391,
+            "recall": 1.0
+          },
+          "其他": {
+            "gold": 0,
+            "pred": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "macro_precision": 0.9348,
+        "macro_recall": 1.0,
+        "micro_precision": 0.9294,
+        "micro_recall": 1.0,
+        "micro_f1": 0.9634,
+        "gold_count": 79,
+        "pred_count": 85,
+        "matched": 79
+      },
+      "roles": {
+        "gold_names": 66,
+        "named": 54,
+        "correct": 54,
+        "accuracy": 1.0,
+        "unsure_gold": 0,
+        "unsure_correct": 0,
+        "missing_names": [
+          "要点·客户·赵合伙人",
+          "要点·客户·周经理",
+          "要点·客户·何总监",
+          "要点·客户·马总",
+          "要点·客户·唐总",
+          "要点·客户·袁顾问",
+          "要点·客户·秦总",
+          "要点·客户·尤专员",
+          "客户·袁顾问",
+          "要点·客户·魏总",
+          "要点·客户·吕工程师",
+          "要点·客户·邓"
+        ]
+      },
+      "next_steps": {
+        "gold": 67,
+        "pred": 119,
+        "matched": 57,
+        "recall": 0.8507,
+        "precision": 0.479,
+        "owner_checked": 57,
+        "owner_correct": 56,
+        "owner_accuracy": 0.9825,
+        "invalid_evidence": 0
+      },
+      "evidence": {
+        "cited": 268,
+        "valid": 268,
+        "rate": 1.0,
+        "also_in_gold": 168,
+        "gold_overlap_rate": 0.6269
+      },
+      "hallucination": {
+        "predicted": 262,
+        "unsupported": 4,
+        "rate": 0.0153,
+        "by_group": {
+          "needs": {
+            "predicted": 85,
+            "unsupported": 0
+          },
+          "decision_makers": {
+            "predicted": 58,
+            "unsupported": 4
+          },
+          "next_steps": {
+            "predicted": 119,
+            "unsupported": 0
+          }
+        },
+        "samples": [
+          {
+            "group": "decision_makers",
+            "value": "客户·邓",
+            "evidence_seqs": [
+              1
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·方主管",
+            "evidence_seqs": [
+              9
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·尤专员",
+            "evidence_seqs": [
+              1
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·蒋主任",
+            "evidence_seqs": [
+              1
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          }
+        ]
+      },
+      "amounts": {
+        "mentions": 27,
+        "intercepted": 1,
+        "gold_violations": 1,
+        "caught": 1,
+        "false_intercepts": 0,
+        "missed": 0
+      },
+      "key_numbers": {
+        "schema_pass_rate": 1.0,
+        "needs_recall": 1.0,
+        "needs_precision": 0.9294,
+        "needs_f1": 0.9634,
+        "role_accuracy": 1.0,
+        "next_steps_recall": 0.8507,
+        "next_steps_precision": 0.479,
+        "owner_side_accuracy": 0.9825,
+        "evidence_valid_rate": 1.0,
+        "hallucination_rate": 0.0153,
+        "amount_intercepted": 1,
+        "amount_mentions": 27,
+        "amount_caught": 1,
+        "amount_false_intercepts": 0
+      }
+    },
+    "chunked": {
+      "path": "chunked",
+      "schema_pass_rate": 1.0,
+      "schema_valid": 40,
+      "schema_total": 40,
+      "needs": {
+        "per_type": {
+          "场地": {
+            "gold": 25,
+            "pred": 25,
+            "matched": 25,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "价格": {
+            "gold": 22,
+            "pred": 22,
+            "matched": 22,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "服务": {
+            "gold": 15,
+            "pred": 15,
+            "matched": 15,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "资源对接": {
+            "gold": 17,
+            "pred": 23,
+            "matched": 17,
+            "precision": 0.7391,
+            "recall": 1.0
+          },
+          "其他": {
+            "gold": 0,
+            "pred": 0,
+            "matched": 0,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "macro_precision": 0.9348,
+        "macro_recall": 1.0,
+        "micro_precision": 0.9294,
+        "micro_recall": 1.0,
+        "micro_f1": 0.9634,
+        "gold_count": 79,
+        "pred_count": 85,
+        "matched": 79
+      },
+      "roles": {
+        "gold_names": 66,
+        "named": 54,
+        "correct": 54,
+        "accuracy": 1.0,
+        "unsure_gold": 0,
+        "unsure_correct": 0,
+        "missing_names": [
+          "要点·客户·赵合伙人",
+          "要点·客户·周经理",
+          "要点·客户·何总监",
+          "要点·客户·马总",
+          "要点·客户·唐总",
+          "要点·客户·袁顾问",
+          "要点·客户·秦总",
+          "要点·客户·尤专员",
+          "客户·袁顾问",
+          "要点·客户·魏总",
+          "要点·客户·吕工程师",
+          "要点·客户·邓"
+        ]
+      },
+      "next_steps": {
+        "gold": 67,
+        "pred": 104,
+        "matched": 57,
+        "recall": 0.8507,
+        "precision": 0.5481,
+        "owner_checked": 57,
+        "owner_correct": 56,
+        "owner_accuracy": 0.9825,
+        "invalid_evidence": 0
+      },
+      "evidence": {
+        "cited": 270,
+        "valid": 270,
+        "rate": 1.0,
+        "also_in_gold": 168,
+        "gold_overlap_rate": 0.6222
+      },
+      "hallucination": {
+        "predicted": 247,
+        "unsupported": 4,
+        "rate": 0.0162,
+        "by_group": {
+          "needs": {
+            "predicted": 85,
+            "unsupported": 0
+          },
+          "decision_makers": {
+            "predicted": 58,
+            "unsupported": 4
+          },
+          "next_steps": {
+            "predicted": 104,
+            "unsupported": 0
+          }
+        },
+        "samples": [
+          {
+            "group": "decision_makers",
+            "value": "客户·邓",
+            "evidence_seqs": [
+              1
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·方主管",
+            "evidence_seqs": [
+              9,
+              88
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·尤专员",
+            "evidence_seqs": [
+              1,
+              61
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          },
+          {
+            "group": "decision_makers",
+            "value": "客户·蒋主任",
+            "evidence_seqs": [
+              1,
+              82
+            ],
+            "why": "姓名不在标准答案中，且引用分段里没有出现该姓名"
+          }
+        ]
+      },
+      "amounts": {
+        "mentions": 27,
+        "intercepted": 1,
+        "gold_violations": 1,
+        "caught": 1,
+        "false_intercepts": 0,
+        "missed": 0
+      },
+      "key_numbers": {
+        "schema_pass_rate": 1.0,
+        "needs_recall": 1.0,
+        "needs_precision": 0.9294,
+        "needs_f1": 0.9634,
+        "role_accuracy": 1.0,
+        "next_steps_recall": 0.8507,
+        "next_steps_precision": 0.5481,
+        "owner_side_accuracy": 0.9825,
+        "evidence_valid_rate": 1.0,
+        "hallucination_rate": 0.0162,
+        "amount_intercepted": 1,
+        "amount_mentions": 27,
+        "amount_caught": 1,
+        "amount_false_intercepts": 0
+      }
+    }
+  },
+  "comparison": [
+    {
+      "metric": "Schema 通过率",
+      "key": "schema_pass_rate",
+      "unchunked": 1.0,
+      "chunked": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "needs 精确率（micro）",
+      "key": "needs_precision",
+      "unchunked": 0.9294,
+      "chunked": 0.9294,
+      "delta": 0.0
+    },
+    {
+      "metric": "needs 召回率（micro）",
+      "key": "needs_recall",
+      "unchunked": 1.0,
+      "chunked": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "needs F1（micro）",
+      "key": "needs_f1",
+      "unchunked": 0.9634,
+      "chunked": 0.9634,
+      "delta": 0.0
+    },
+    {
+      "metric": "决策人 role 准确率",
+      "key": "role_accuracy",
+      "unchunked": 1.0,
+      "chunked": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "next_steps 召回率",
+      "key": "next_steps_recall",
+      "unchunked": 0.8507,
+      "chunked": 0.8507,
+      "delta": 0.0
+    },
+    {
+      "metric": "next_steps 精确率",
+      "key": "next_steps_precision",
+      "unchunked": 0.479,
+      "chunked": 0.5481,
+      "delta": 0.0691
+    },
+    {
+      "metric": "owner_side 准确率",
+      "key": "owner_side_accuracy",
+      "unchunked": 0.9825,
+      "chunked": 0.9825,
+      "delta": 0.0
+    },
+    {
+      "metric": "evidence_seqs 有效率",
+      "key": "evidence_valid_rate",
+      "unchunked": 1.0,
+      "chunked": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "臆造率",
+      "key": "hallucination_rate",
+      "unchunked": 0.0153,
+      "chunked": 0.0162,
+      "delta": 0.0009
+    },
+    {
+      "metric": "金额拦截次数",
+      "key": "amount_intercepted",
+      "unchunked": 1,
+      "chunked": 1,
+      "delta": 0.0
+    }
+  ],
+  "chunked_docs": [
+    {
+      "doc_id": "VM-015",
+      "transcript_chars": 4014,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 47,
+          "chars": 1145
+        },
+        {
+          "index": 2,
+          "first_seq": 48,
+          "last_seq": 96,
+          "chars": 1289
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-017",
+      "transcript_chars": 4234,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 48,
+          "chars": 1175
+        },
+        {
+          "index": 2,
+          "first_seq": 49,
+          "last_seq": 98,
+          "chars": 1332
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-019",
+      "transcript_chars": 4136,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 49,
+          "chars": 1193
+        },
+        {
+          "index": 2,
+          "first_seq": 50,
+          "last_seq": 99,
+          "chars": 1332
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-020",
+      "transcript_chars": 4507,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 52,
+          "chars": 1286
+        },
+        {
+          "index": 2,
+          "first_seq": 53,
+          "last_seq": 106,
+          "chars": 1480
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-021",
+      "transcript_chars": 7491,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 87,
+          "chars": 2079
+        },
+        {
+          "index": 2,
+          "first_seq": 88,
+          "last_seq": 176,
+          "chars": 2562
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-022",
+      "transcript_chars": 7792,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 88,
+          "chars": 2159
+        },
+        {
+          "index": 2,
+          "first_seq": 89,
+          "last_seq": 177,
+          "chars": 2758
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-023",
+      "transcript_chars": 4374,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 51,
+          "chars": 1249
+        },
+        {
+          "index": 2,
+          "first_seq": 52,
+          "last_seq": 104,
+          "chars": 1440
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-024",
+      "transcript_chars": 5097,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 60,
+          "chars": 1411
+        },
+        {
+          "index": 2,
+          "first_seq": 61,
+          "last_seq": 121,
+          "chars": 1634
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-025",
+      "transcript_chars": 5309,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 60,
+          "chars": 1469
+        },
+        {
+          "index": 2,
+          "first_seq": 61,
+          "last_seq": 122,
+          "chars": 1765
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-026",
+      "transcript_chars": 6997,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 81,
+          "chars": 1934
+        },
+        {
+          "index": 2,
+          "first_seq": 82,
+          "last_seq": 163,
+          "chars": 2330
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-027",
+      "transcript_chars": 6068,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 69,
+          "chars": 1660
+        },
+        {
+          "index": 2,
+          "first_seq": 70,
+          "last_seq": 140,
+          "chars": 2083
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-028",
+      "transcript_chars": 4914,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 57,
+          "chars": 1353
+        },
+        {
+          "index": 2,
+          "first_seq": 58,
+          "last_seq": 115,
+          "chars": 1630
+        }
+      ]
+    },
+    {
+      "doc_id": "VM-030",
+      "transcript_chars": 5468,
+      "chunks": 2,
+      "bounds": [
+        {
+          "index": 1,
+          "first_seq": 1,
+          "last_seq": 65,
+          "chars": 1498
+        },
+        {
+          "index": 2,
+          "first_seq": 66,
+          "last_seq": 132,
+          "chars": 1818
+        }
+      ]
+    }
+  ],
+  "chunked_doc_count": 13,
+  "thresholds": {
+    "passed": true,
+    "exit_code": 0,
+    "results": [
+      {
+        "name": "schema_pass_rate",
+        "metric": "schema_pass_rate",
+        "op": ">=",
+        "bound": 0.98,
+        "value": 1.0,
+        "passed": true,
+        "description": "Schema 通过率 ≥ 98%"
+      },
+      {
+        "name": "needs_recall",
+        "metric": "needs_recall",
+        "op": ">=",
+        "bound": 0.85,
+        "value": 1.0,
+        "passed": true,
+        "description": "needs 召回率 ≥ 85%"
+      },
+      {
+        "name": "hallucination_rate",
+        "metric": "hallucination_rate",
+        "op": "<=",
+        "bound": 0.05,
+        "value": 0.0153,
+        "passed": true,
+        "description": "臆造率 ≤ 5%"
+      }
+    ],
+    "missed": []
+  },
+  "doc_runs": [
+    {
+      "doc_id": "VM-001",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-002",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-003",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-004",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-005",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-006",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-007",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-008",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-009",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-010",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-011",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-012",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-013",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-014",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-015",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-016",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-017",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-018",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-019",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-020",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-021",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-022",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-023",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-024",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-025",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-026",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-027",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-028",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-029",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-030",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-001:valid",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-002:valid",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-007:need_type 用了不在枚举里的值（「资质」），下游按枚举建索引会直接 KeyError",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-009:evidence_seqs 是空的：条目没有出处，任何下游引用都无从复核",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-012:owner_side 写成「对方」：枚举只允许 客户方 / 我方",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-015:金额以元为单位存了浮点数（125000.5），而约定是「分」的整数",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-018:多余字段 confidence 未在契约里定义（额外的 0.82 是「看起来合理但没人消费」的字段）",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-021:决策人 role 用了「老板」这种口语说法，与平台 taxonomy 不一致",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-024:valid",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-027:金额处以万元记的 string 写进了整型字段（amount_cents=15000.0 万），单位换算完全错位",
+      "path": "unchunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-001",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-002",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-003",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-004",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-005",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-006",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-007",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-008",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-009",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-010",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-011",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-012",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-013",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-014",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-015",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-016",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-017",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-018",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-019",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-020",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-021",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-022",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-023",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-024",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-025",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-026",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-027",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-028",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-029",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-030",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-001:valid",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-002:valid",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-007:need_type 用了不在枚举里的值（「资质」），下游按枚举建索引会直接 KeyError",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-009:evidence_seqs 是空的：条目没有出处，任何下游引用都无从复核",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-012:owner_side 写成「对方」：枚举只允许 客户方 / 我方",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-015:金额以元为单位存了浮点数（125000.5），而约定是「分」的整数",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-018:多余字段 confidence 未在契约里定义（额外的 0.82 是「看起来合理但没人消费」的字段）",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-021:决策人 role 用了「老板」这种口语说法，与平台 taxonomy 不一致",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-024:valid",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    },
+    {
+      "doc_id": "VM-027:金额处以万元记的 string 写进了整型字段（amount_cents=15000.0 万），单位换算完全错位",
+      "path": "chunked",
+      "schema_valid": true,
+      "error": ""
+    }
+  ]
+}
