@@ -115,23 +115,35 @@ def _scale(unit: str) -> int:
     return 10_000 if unit.startswith("万") else 1
 
 
+def find_amounts(text: str) -> List[Tuple[str, int, str]]:
+    """Every money mention in ``text`` as ``(raw, amount_cents, unit)``.
+
+    The single place where money is recognised: :func:`extract_amounts` uses it for
+    the interception path, and the need filter uses it to keep amount lines out of
+    the need candidates (a line stating a number is an amount record, not a need
+    statement -- two layers, one definition of "this is money").
+    """
+    found: List[Tuple[str, int, str]] = []
+    for match in _AMOUNT_RE.finditer(text):
+        num = float(match.group("num").replace(",", ""))
+        unit = match.group("unit")
+        cents = int(round(num * _scale(unit) * 100))
+        found.append((match.group(0), cents, "万元" if unit.startswith("万") else "元"))
+    for match in _CN_AMOUNT_RE.finditer(text):
+        value = _cn_to_int(match.group("num"))
+        if not value:
+            continue
+        unit = match.group("unit")
+        found.append((match.group(0), value * _scale(unit) * 100, "万元" if unit.startswith("万") else "元"))
+    return found
+
+
 def extract_amounts(segments: Sequence[Segment], hard_bound_cents: int = DEFAULT_HARD_BOUND_CENTS) -> List[AmountHit]:
     """Find every money mention in ``segments`` and run the bound guard."""
     hits: List[AmountHit] = []
     for seg in segments:
-        text = seg.text
-        for match in _AMOUNT_RE.finditer(text):
-            num = float(match.group("num").replace(",", ""))
-            unit = match.group("unit")
-            cents = int(round(num * _scale(unit) * 100))
-            hits.append(_respond(match.group(0), cents, "万元" if unit.startswith("万") else "元", seg.seq, hard_bound_cents))
-        for match in _CN_AMOUNT_RE.finditer(text):
-            value = _cn_to_int(match.group("num"))
-            if not value:
-                continue
-            unit = match.group("unit")
-            cents = value * _scale(unit) * 100
-            hits.append(_respond(match.group(0), cents, "万元" if unit.startswith("万") else "元", seg.seq, hard_bound_cents))
+        for raw, cents, unit in find_amounts(seg.text):
+            hits.append(_respond(raw, cents, unit, seg.seq, hard_bound_cents))
     return hits
 
 
@@ -158,5 +170,6 @@ __all__ = [
     "DEFAULT_HARD_BOUND_CENTS",
     "count_interceptions",
     "extract_amounts",
+    "find_amounts",
     "redact",
 ]

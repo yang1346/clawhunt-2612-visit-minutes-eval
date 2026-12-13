@@ -59,6 +59,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("check", help="只校验评测集（分布 + 手机号/邮箱扫描），不跑抽取")
     chk = sub.choices["check"]
     chk.add_argument("--eval-set", default=None, help=f"JSONL 评测集路径（默认 {DEFAULT_EVAL_SET}）")
+    rep = sub.add_parser(
+        "report",
+        help="跑一轮评测并把完整中文报告写到 docs/REPORT.md（报告由本命令生成，不手改）",
+    )
+    rep.add_argument("--task", required=True, help="任务名（当前仅 visit_minutes）")
+    rep.add_argument("--eval-set", default=None, help=f"JSONL 评测集路径（默认 {DEFAULT_EVAL_SET}）")
+    rep.add_argument("--out", default=None, help="输出路径（默认 solution/../docs/REPORT.md）")
     return parser
 
 
@@ -126,9 +133,48 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    """Run the evaluation and write the full Chinese report (``docs/REPORT.md``).
+
+    The report is **rendered**, never hand-edited: every number comes from the run
+    performed here, and the false-positive classification comes from re-running the
+    filter over the same frozen set. Re-running after a code change rewrites the
+    document, which is what keeps it honest.
+    """
+    from app.modules.sai.eval import report as report_mod
+    from app.modules.sai.eval.evaluate import evaluate
+    from app.modules.sai.extractors import EXTRACTORS
+
+    if args.task not in EXTRACTORS:
+        print(f"[sai-eval] 任务 {args.task!r} 未注册抽取器", file=sys.stderr)
+        return EXIT_HARNESS_ERROR
+    extractor = EXTRACTORS[args.task]
+    eval_set = Path(args.eval_set) if args.eval_set else DEFAULT_EVAL_SET
+    out = Path(args.out) if args.out else SOLUTION_ROOT.parent / "docs" / "REPORT.md"
+    try:
+        run = evaluate(
+            eval_set,
+            task=args.task,
+            extractor=extractor.extract,
+            extractor_chunked=extractor.extract_chunked,
+        )
+    except (EvalSchemaError, FileNotFoundError) as exc:
+        print(f"[sai-eval] 评测集不可用：{exc}", file=sys.stderr)
+        return EXIT_HARNESS_ERROR
+    markdown = report_mod.render_full_report(run)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(markdown + "\n", encoding="utf-8")
+    print(f"[sai-eval] 报告已生成：{out}", file=sys.stderr)
+    print(json.dumps(report_mod.summary_dict(run), ensure_ascii=False), file=sys.stderr)
+    gate = run.gate
+    return gate.exit_code() if gate is not None else EXIT_HARNESS_ERROR
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """CLI entry point."""
     args = build_parser().parse_args(argv)
+    if args.command == "report":
+        return cmd_report(args)
     if args.command == "check":
         eval_set = Path(args.eval_set) if args.eval_set else DEFAULT_EVAL_SET
         try:
